@@ -17,7 +17,9 @@
 curl -qfsSL --retry 3 https://raw.githubusercontent.com/biohuangjue-boop/GUV-Studio/main/installer/macos/install.command | /bin/bash
 ```
 
-首次安装请保持联网。脚本优先用 Git 克隆主分支，Git 不可用时自动下载 GitHub 源码快照。它会从 GitHub 获取独立 Python，从 PyPI 下载并校验依赖。无需 GitHub 账号或管理员权限。看到「安装成功」后，程序会自动打开。[查看安装脚本](https://github.com/biohuangjue-boop/GUV-Studio/tree/main/installer/macos)
+首次安装请保持联网。脚本优先用 Git 克隆主分支，Git 不可用时自动下载 GitHub 源码快照。无需 GitHub 账号或管理员权限。看到「安装成功」后，程序会自动打开。[查看安装脚本](https://github.com/biohuangjue-boop/GUV-Studio/tree/main/installer/macos)
+
+**Python 和 Tk**　安装器优先使用本机的 Apple 芯片版 CPython 3.13 和 Tcl/Tk 8.6，在独立虚拟环境中安装并校验依赖。若本机环境缺失、无法创建虚拟环境或窗口与拖放自检失败，安装器会尝试其他本机版本，最后才复用或下载备用 Python。以后若移除了原来的 Python，重新执行上面的命令即可。
 
 **日常使用**　在 Finder 按 ⇧⌘G，输入 `~/Applications/GUV Studio`。双击「启动 GUV Studio.command」可离线使用，双击「更新 GUV Studio.command」可联网更新。使用期间请保留终端窗口。
 

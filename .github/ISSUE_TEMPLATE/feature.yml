@@ -1,0 +1,59 @@
+name: 功能建议
+description: 说说希望简化的操作、需要的数据或新的分析场景
+title: "[建议] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **这里是公开页面。** 请用匿名示例说明。请勿粘贴原始显微图、项目压缩包、完整日志、样本名、电脑路径、账号或令牌。安全漏洞请使用仓库的私密安全报告入口。
+  - type: input
+    id: version
+    attributes:
+      label: GUV Studio 版本
+      description: 主窗口标题栏可以看到版本号。无法安装时请填下载的版本。
+      placeholder: "例如 1.54.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: 操作环节
+      options:
+        - 安装与更新
+        - 导入与试跑
+        - 识别与边界
+        - 跨帧追踪
+        - 复核与入选
+        - 荧光与事件
+        - 统计与导出
+        - Agent 接口
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: 想完成什么
+      description: 现在的操作中，哪一步最费时间或者最难理解？
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 希望软件怎样做
+      description: 举一个简短例子，说明怎样算改好了。
+    validations:
+      required: true
+  - type: input
+    id: frequency
+    attributes:
+      label: 多常遇到
+      placeholder: "例如每次复核 100 帧以上的数据都遇到"
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 公开提交
+      options:
+        - label: 我已检查内容，不含实验原始数据、个人信息或密钥。
+          required: true

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 查看最新版与版本说明
+    url: https://github.com/biohuangjue-boop/GUV-Studio-Releases/releases/latest
+    about: 检查最新版本是否已解决你的问题。

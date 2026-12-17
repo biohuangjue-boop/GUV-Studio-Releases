@@ -1,28 +1,80 @@
-# GUV Studio · Windows x64
+# GUV Studio · Windows 和 macOS
 
-在本地识别和追踪显微图像中的囊泡，逐帧复核单球，查看尺寸、膜区与内部荧光，确认入选组后导出统计。支持 CZI、图片序列和视频等输入。
+在本地识别和追踪显微图像中的囊泡，按帧复核单球，查看尺寸、膜区与内部荧光，确认入选组后导出统计。支持 CZI、图片序列和视频等输入。
 
-**[下载最新版 Windows 安装包](https://github.com/biohuangjue-boop/GUV-Studio-Releases/releases/latest/download/GUVStudio-Setup-x64.exe)**　·　[版本说明与校验值](https://github.com/biohuangjue-boop/GUV-Studio-Releases/releases/latest)　·　[报告问题或提建议](https://github.com/biohuangjue-boop/GUV-Studio-Releases/issues/new/choose)
+## 下载安装
 
-## 第一次使用
+| 选择下载 | 适用电脑 | 安装方法 |
+| --- | --- | --- |
+| **[下载 Windows 版 · EXE](https://github.com/biohuangjue-boop/GUV-Studio-Releases/releases/latest/download/GUVStudio-Setup-x64.exe)** | Windows 64 位（x64） | 双击安装包，点「安装」。 |
+| **[下载 Mac 版 · ZIP](https://github.com/biohuangjue-boop/GUV-Studio-Releases/releases/download/v1.54.1/GUVStudio-1.54.1-macOS-arm64.zip)** | Apple 芯片（M 系列），macOS 14 或更新版本 | 解压，将 `GUV Studio.app` 拖到「应用程序」后打开。 |
 
-1. 下载 `GUVStudio-Setup-x64.exe`，双击后点「安装」。程序装到当前用户目录，自带运行环境。安装和分析不需要另装 Python 或 Git，也不需要 GitHub 账号。
-2. 拖入一组数据。先核对定位通道、帧序和像素标定。可以先试跑 3–10 帧，再全跑。
-3. 复核轨迹，检查单球曲线和入选名单，确认后生成统计。定量结论请结合原图核对。
+两个版本都自带运行环境，无需 GitHub 账号，也无需另装 Python 或 Git。GitHub 自动生成的 `Source code` 压缩包不含应用。
 
-## 已经安装
+**如何确认 Mac 型号？** 打开苹果菜单 →「关于本机」，[查看芯片和系统版本](https://support.apple.com/zh-cn/116943)。本版不支持 Intel Mac。
 
-- **1.54.0 起**，在智能分析首页点「检查更新」。发现新版后可看说明，确认后下载、核验并安装，完成后重新打开程序。更新前先保存复核修改，等正在运行的任务结束。
-- **1.54.1 起**，如果本机代理在连接时超时或中断，可在网络允许的情况下点击「直连重试」。仅本次更新直连 GitHub，不改系统设置。HTTPS 证书、版本、签名和哈希仍会校验。
-- **1.53.x 及以前版本**，关闭软件，下载上面的安装包并覆盖安装一次。无需卸载。便携版用户可以改用安装版，旧便携目录请自行保留。
-- 原图和分析项目请保存在程序安装目录外。程序只在主动检查更新时查询 GitHub，分析可离线使用。更新下载完整安装包。
+[下载页与版本说明](https://github.com/biohuangjue-boop/GUV-Studio-Releases/releases/latest) · [报告问题或提建议](https://github.com/biohuangjue-boop/GUV-Studio-Releases/issues/new/choose)
 
-如果能打开项目主页，下载却失败，请检查网络能否访问 GitHub 的附件域名 `release-assets.githubusercontent.com`。也可请同伴将已核验的完整 EXE 发给你，再与发行页上的 SHA-256 对照。1.54.0 遇到连接问题时可手动覆盖升级。
+## 第一次分析
 
-## 校验与反馈
+1. 拖入一组数据。核对定位通道、帧序和像素标定。可以先试跑 3–10 帧，再全跑。
+2. 复核轨迹，点击轮廓或编号查看单球直径和荧光。检查入选名单后生成统计。
+3. 原图和项目请保存在程序目录外。定量结论请结合原图核对。分享复核结果时使用「打包分享」，接收者先完整解压，再打开 `index.html`。
 
-安装包暂未使用 Windows 代码签名证书。请核对浏览器中的仓库地址及 [发行页](https://github.com/biohuangjue-boop/GUV-Studio-Releases/releases) 上的 SHA-256。在下载目录运行 `Get-FileHash .\GUVStudio-Setup-x64.exe -Algorithm SHA256`。如校验不符，请勿运行。软件内更新另行验证发行清单的数字签名和安装包哈希。
+## 更新
 
-先在 [Issues](https://github.com/biohuangjue-boop/GUV-Studio-Releases/issues) 查找相似反馈，有补充可以评论或点赞。新问题请登录 GitHub 后选择「报告问题」或「功能建议」。反馈区对所有人可见，请勿上传实验原图、样本信息、项目、完整日志、账号或凭据。维护者可能使用 AI 辅助归类公开反馈。安全问题见 [安全报告](SECURITY.md)。
+更新前请保存复核修改并等待计算结束。分析可离线进行，软件仅在主动检查更新时查询 GitHub。
 
-此仓库提供 Windows 发行包和反馈入口。GitHub 随版本生成的 Source code 压缩包只含本页与反馈模板。
+- **Windows 安装版** 从 1.54.0 起可在「智能分析」首页点「检查更新」。确认后下载完整安装包，校验发行签名及文件哈希后安装并重启。1.54.1 起，本机代理连接中断时可选择「直连重试」，仅本次生效。更早版本请退出软件后覆盖安装一次，无需卸载。便携版目录请自行保留。
+- **Mac 版** 当前为 1.54.1。更新时请手动下载新版，退出软件，解压后替换「应用程序」里的旧版。
+
+<details>
+<summary>从 Python 源码运行或用 Git 更新（可选）</summary>
+
+如果希望自己改代码或使用 Git 更新，请使用 [GUV Studio 源码库](https://github.com/biohuangjue-boop/GUV-Studio)。页面底部 GitHub 自动生成的 `Source code` 只含发布库中的说明和反馈模板。
+
+- **固定版本**　[下载含 Mac 适配的源码 ZIP](https://github.com/biohuangjue-boop/GUV-Studio/archive/f813a6fc2e6ac9590be4ab9ee1e478d411f9fa67.zip)（提交 `f813a6f`）。解压后在含 `requirements.txt` 的目录打开终端，直接进行下面的环境配置。ZIP 不包含 Git 历史。
+- **跟随开发进度**　安装 Git 后执行下面的命令。`main` 会继续变化，可能包含尚未发布的功能。
+
+```sh
+git clone https://github.com/biohuangjue-boop/GUV-Studio.git
+cd GUV-Studio
+```
+
+两种方式都需要带 Tcl/Tk 8.6 和 pip 的 64 位 Python 3.13。首次使用时，在源码目录中按系统选择一组命令，创建独立环境并启动。无需安装 PyInstaller。
+
+**Windows x64 · PowerShell**
+
+```powershell
+py -3.13 -m venv ../guv-venv
+../guv-venv/Scripts/python.exe -m pip install --only-binary=:all: -r requirements.txt
+../guv-venv/Scripts/python.exe -m guvstudio
+```
+
+**Mac · Apple 芯片，macOS 14 及以上**
+
+```sh
+python3.13 -m venv ../guv-venv
+../guv-venv/bin/python -m pip install --only-binary=:all: -r requirements.txt tkinterdnd2==0.4.3
+../guv-venv/bin/python -m guvstudio
+```
+
+以后在同一源码目录执行对应的最后一行即可启动。使用 Git 克隆的同伴可以在退出程序后执行 `git pull --ff-only`，再按最新说明同步依赖并启动。为便于复现分析，建议用 `git rev-parse HEAD` 记录实际使用的提交号。
+
+</details>
+
+## 安装包校验
+
+[Windows 校验文件](https://github.com/biohuangjue-boop/GUV-Studio-Releases/releases/latest/download/GUVStudio-SHA256.txt) · [Mac 校验文件](https://github.com/biohuangjue-boop/GUV-Studio-Releases/releases/download/v1.54.1/GUVStudio-1.54.1-macOS-arm64.sha256)
+
+请先核对来源和 SHA-256，校验不符请勿运行。Windows 安装包暂无代码签名，软件内更新会另行验证发行清单的数字签名。Mac 版使用本地签名（ad hoc），尚未经过 Apple 公证。若首次打开时 macOS 阻止运行，请参阅 [Apple 的安全说明](https://support.apple.com/zh-cn/102445)。
+
+在下载目录中校验文件。Windows 用户在 PowerShell 中运行 `Get-FileHash .\GUVStudio-Setup-x64.exe -Algorithm SHA256`。Mac 用户在解压前运行 `shasum -a 256 GUVStudio-1.54.1-macOS-arm64.zip`。将结果与对应的校验文件比对。
+
+若能打开本页但无法下载，请检查网络能否访问 GitHub 的附件域名 `release-assets.githubusercontent.com`。也可以请同伴转发已核验的完整安装包，再核对 SHA-256。
+
+## 反馈
+
+Windows 和 Mac 版均可在「智能分析」首页右上角点「反馈」。程序只打开浏览器，如果未能打开，会把链接复制到剪贴板。请在 GitHub 登录后选择[「报告问题」或「功能建议」](https://github.com/biohuangjue-boop/GUV-Studio-Releases/issues/new/choose)，检查内容后再提交。也可以在 [Issues](https://github.com/biohuangjue-boop/GUV-Studio-Releases/issues) 查找相似反馈、补充情况或点赞。
+
+反馈区对所有人可见，请勿上传实验原图、样本信息、项目、完整日志、账号或凭据。维护者可能使用 AI 辅助归类公开反馈。安全问题见 [安全报告](SECURITY.md)。

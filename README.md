@@ -7,11 +7,33 @@
 | 选择下载 | 适用电脑 | 安装方法 |
 | --- | --- | --- |
 | **[下载 Windows 版 · EXE](https://github.com/biohuangjue-boop/GUV-Studio-Releases/releases/latest/download/GUVStudio-Setup-x64.exe)** | Windows 64 位（x64） | 双击安装包，点「安装」。 |
-| **[下载 Mac 在线安装器 · DMG](https://github.com/biohuangjue-boop/GUV-Studio-Releases/raw/refs/heads/main/mac/GUV-Studio-Mac.dmg)** | Apple 芯片（M 系列），macOS 14 或更新版本 | 打开 DMG，双击「安装 GUV Studio.command」。 |
+| **[Mac 终端安装](#mac-终端安装)** | Apple 芯片（M 系列），macOS 14 或更新版本 | 在「终端」粘贴下方命令，按回车。 |
 
-两个版本都无需 GitHub 账号，也无需手动安装 Python 或 Git。Windows 安装版自带运行环境。Mac 安装器会从 GitHub 下载源码和独立 Python，从 PyPI 下载并校验依赖。首次安装需要联网，请等待终端显示安装成功并打开主窗口。
+### Mac 终端安装
 
-**Mac 日常启动**　在 Finder 按 ⇧⌘G，输入 `~/Applications/GUV Studio`，双击「启动 GUV Studio.command」。可将这个启动器的替身放在桌面。使用时请保留终端窗口。安装完成后可以推出磁盘映像。
+按 ⌘ 空格，搜索并打开「终端」，复制下面一整行，粘贴后按回车。
+
+```sh
+curl -qfsSL --retry 3 https://raw.githubusercontent.com/biohuangjue-boop/GUV-Studio/main/installer/macos/install.command | /bin/bash
+```
+
+首次安装请保持联网。脚本优先用 Git 克隆主分支，Git 不可用时自动下载 GitHub 源码快照。它会从 GitHub 获取独立 Python，从 PyPI 下载并校验依赖。无需 GitHub 账号或管理员权限。看到「安装成功」后，程序会自动打开。[查看安装脚本](https://github.com/biohuangjue-boop/GUV-Studio/tree/main/installer/macos)
+
+**日常使用**　在 Finder 按 ⇧⌘G，输入 `~/Applications/GUV Studio`。双击「启动 GUV Studio.command」可离线使用，双击「更新 GUV Studio.command」可联网更新。使用期间请保留终端窗口。
+
+<details>
+<summary>无法访问 raw.githubusercontent.com 时，改用 Git 克隆安装</summary>
+
+在装有 Git 的 Mac 上，进入一个没有同名 `GUV-Studio` 文件夹的目录，复制下面两行一起执行。
+
+```sh
+git clone --depth 1 --branch main https://github.com/biohuangjue-boop/GUV-Studio.git &&
+/bin/bash GUV-Studio/installer/macos/install.command --from-clone
+```
+
+如果你已有最新的克隆，在仓库根目录执行 `/bin/bash installer/macos/install.command --from-clone` 即可。安装时只读取当前提交。安装完成后可独立启动，双击更新仍跟随 GitHub 主分支。
+
+</details>
 
 **如何确认 Mac 型号？** 打开苹果菜单 →「关于本机」，[查看芯片和系统版本](https://support.apple.com/zh-cn/116943)。本版不支持 Intel Mac。
 
@@ -65,13 +87,13 @@ python3.13 -m venv ../guv-venv
 
 </details>
 
-## 安装包校验
+## Windows 安装包校验
 
-[Windows 校验文件](https://github.com/biohuangjue-boop/GUV-Studio-Releases/releases/latest/download/GUVStudio-SHA256.txt) · [查看 Mac 安装脚本](https://github.com/biohuangjue-boop/GUV-Studio/tree/main/installer/macos)
+[Windows 校验文件](https://github.com/biohuangjue-boop/GUV-Studio-Releases/releases/latest/download/GUVStudio-SHA256.txt)
 
-请先核对来源和 SHA-256，校验不符请勿运行。Windows 安装包暂无代码签名，软件内更新会另行验证发行清单的数字签名。Mac 在线安装器尚未经过 Apple 公证。若 macOS 阻止运行，请参阅 [Apple 的安全说明](https://support.apple.com/zh-cn/102445)。
+请先核对来源和 SHA-256，校验不符请勿运行。Windows 安装包暂无代码签名，软件内更新会另行验证发行清单的数字签名。
 
-在下载目录中校验文件。Windows 用户在 PowerShell 中运行 `Get-FileHash .\GUVStudio-Setup-x64.exe -Algorithm SHA256`。Mac 用户运行 `shasum -a 256 GUV-Studio-Mac.dmg`，结果应为 `5116610962f3d32b7fedd99760e9ecfbe2151407c806530226f3ff01ed217749`。
+在下载目录中打开 PowerShell，运行 `Get-FileHash .\GUVStudio-Setup-x64.exe -Algorithm SHA256`，将结果与校验文件比对。
 
 若能打开本页但无法下载，请检查网络能否访问 GitHub 的附件域名 `release-assets.githubusercontent.com`。也可以请同伴转发已核验的完整安装包，再核对 SHA-256。
 

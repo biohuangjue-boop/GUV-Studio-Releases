@@ -5,3 +5,5 @@
 !/.github/
 !/.github/ISSUE_TEMPLATE/
 !/.github/ISSUE_TEMPLATE/*.yml
+!/mac/
+!/mac/GUV-Studio-Mac.dmg

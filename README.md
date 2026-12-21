@@ -2,6 +2,8 @@
 
 在本地识别和追踪显微图像中的囊泡，按帧复核单球，查看尺寸、膜区与内部荧光，确认入选组后导出统计。支持 CZI、图片序列和视频等输入。
 
+**[第一次使用，跟着五步走](https://github.com/biohuangjue-boop/GUV-Studio/blob/main/docs/quickstart.md)** · [查参数和按钮](https://github.com/biohuangjue-boop/GUV-Studio/blob/main/docs/controls.md) · [完整说明](https://github.com/biohuangjue-boop/GUV-Studio/blob/main/viewer/阅读说明.md) · [反馈](https://github.com/biohuangjue-boop/GUV-Studio-Releases/issues/new/choose)
+
 ## 下载安装
 
 | 选择下载 | 适用电脑 | 安装方法 |
@@ -43,9 +45,15 @@ git clone --depth 1 --branch main https://github.com/biohuangjue-boop/GUV-Studio
 
 ## 第一次分析
 
-1. 拖入一组数据。核对定位通道、帧序和像素标定。可以先试跑 3–10 帧，再全跑。
-2. 复核轨迹，点击轮廓或编号查看单球直径和荧光。检查入选名单后生成统计。
-3. 原图和项目请保存在程序目录外。定量结论请结合原图核对。分享复核结果时使用「打包分享」，接收者先完整解压，再打开 `index.html`。
+1. **打开数据。** 点「添加文件」或「图片文件夹」，核对帧序、定位通道、Z 层和尺寸单位。不同视野和不同荧光通道请勿当成连续帧。Windows 1.54.1 如遇[拖入退出](https://github.com/biohuangjue-boop/GUV-Studio-Releases/issues/1)，请先用按钮导入。
+2. **运行全段并复核。** 熟悉的数据可直接全跑，新条件可先试跑 3–10 帧。点原图轮廓或编号看单球。大小、清晰度、稳定性、入组帧和优选数量可以留到复核再决定。
+3. **生成正式统计。** 确认入选组后查看逐帧趋势、尺寸分布和荧光。再次修改用桌面「打开项目」。分享时用「打包分享」，同伴完整解压后打开 `index.html`。原图与项目保存在程序目录外，重测时需要原图。
+
+| 想解决的问题 | 教程 |
+| --- | --- |
+| 每帧数球、从某帧固定一组、比较膜与内部 | [按研究问题操作](https://github.com/biohuangjue-boop/GUV-Studio/blob/main/docs/quickstart.md) |
+| 为何一颗球没入选、如何接回、哪些参数会重算 | [参数和按钮速查](https://github.com/biohuangjue-boop/GUV-Studio/blob/main/docs/controls.md) |
+| 检测直径和实测大小、单球 CSV 和整体汇总有何区别 | [结果文件与测量口径](https://github.com/biohuangjue-boop/GUV-Studio/blob/main/viewer/阅读说明.md) |
 
 ## 更新
 

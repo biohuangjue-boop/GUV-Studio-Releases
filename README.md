@@ -57,7 +57,9 @@ git clone --depth 1 --branch main https://github.com/biohuangjue-boop/GUV-Studio
 
 ## 更新
 
-**Windows 1.57.1** 修复部分大项目无法载入复核的问题。用「打开项目」选择已有结果目录，即可分段读取大项目并查看进度，保留原编号，无需重跑。共享目录恢复连接后可点「重新载入」。直接打开旧 HTML 仍使用原页面。
+**Windows 1.57.2** 的复核页会显示本视野实际使用的参数和选择依据。可以直接调整找球、分割和追踪匹配，先看哪些步骤需要重算。点「预览本帧效果」可局部计算并叠加原边界，重测时需要能访问原图。
+
+**旧项目请核对入选名单。** 大小筛选现在与正式统计共用实测等效直径。逐帧选球时每帧检查，固定入组只检查入组帧。如旧项目设置了大小范围，请从新版「打开项目」进入复核，核对后重新确认。原统计保留。直接打开旧 HTML 仍会使用原页面。
 
 [AI 调用速查表](https://github.com/biohuangjue-boop/GUV-Studio/blob/main/viewer/GUV-Agent-Quickstart.md) 收录 Windows 本地命令行和 MCP 示例、29 个分析参数及结果读法。
 
